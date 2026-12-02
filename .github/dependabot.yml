@@ -1,0 +1,42 @@
+# Dependabot: keeps third-party packages up to date.
+#
+# - Security fixes: opened as soon as GitHub learns of a vulnerability,
+#   regardless of the schedule below. Requires "Dependabot alerts" and
+#   "Dependabot security updates" to be ON in repo Settings > Code security.
+# - Routine updates: checked on the 1st of each month. Minor and patch bumps are grouped into
+#   one PR; major-version bumps get their own PR so they can be planned.
+#
+# The npm entry activates once a package.json exists at the repo root
+# (e.g. when this becomes a Netlify/Supabase app). Until then Dependabot
+# reports "dependency file not found" for it, which is harmless.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+      time: "09:00"
+      timezone: "America/New_York"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "deps"
+    groups:
+      npm-minor-and-patch:
+        applies-to: version-updates
+        update-types: ["minor", "patch"]
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  # Keeps GitHub Actions used in .github/workflows/ up to date (once any exist).
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+      time: "09:00"
+      timezone: "America/New_York"
+    commit-message:
+      prefix: "ci"
+    groups:
+      actions:
+        patterns: ["*"]
